@@ -387,7 +387,7 @@ footer .redes svg{fill:#fff}
     <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
     <ul>
       <li><a href="#inicio" data-v="inicio">Inicio</a></li>
-      <li><a href="#inmuebles" data-v="inmuebles">Inmuebles</a></li>
+      <li><a href="/inmuebles/" data-v="inmuebles">Inmuebles</a></li>
       <li><a href="#proyectos" data-v="proyectos">Proyectos</a></li>
       <li><a href="#convenios" data-v="convenios">Convenios</a></li>
       <li><a href="#asesores" data-v="asesores">Asesores</a></li>
@@ -408,7 +408,7 @@ footer .redes svg{fill:#fff}
       <div class="lema">Un legado del Grupo Gómez</div>
       <p class="sub">Una cartera seleccionada de inmuebles y proyectos propios en Tacna, respaldada por una red de más de 10 convenios. Si buscas algo en particular, es muy probable que ya lo tengamos.</p>
       <div class="btns">
-        <a href="#inmuebles" class="btn btn-d">Explorar inmuebles</a>
+        <a href="/inmuebles/" class="btn btn-d">Explorar inmuebles</a>
         <a href="#proyectos" class="btn btn-o">Descubrir proyectos →</a>
       </div>
     </div>
@@ -459,7 +459,7 @@ footer .redes svg{fill:#fff}
           <div class="in">
             <h3>Cartera de propiedades</h3>
             <p>Casas, departamentos, terrenos y locales en venta y alquiler, de nuestra cartera y la de nuestras inmobiliarias en convenio.</p>
-            <a href="#inmuebles" class="lnk">Explorar inmuebles →</a>
+            <a href="/inmuebles/" class="lnk">Explorar inmuebles →</a>
           </div>
         </div>
       </div>
@@ -667,7 +667,7 @@ footer .redes svg{fill:#fff}
       <div>
         <h5>Explora</h5>
         <ul>
-          <li><a href="#inmuebles">Inmuebles</a></li>
+          <li><a href="/inmuebles/">Inmuebles</a></li>
           <li><a href="#proyectos">Proyectos</a></li>
           <li><a href="#convenios">Convenios</a></li>
           <li><a href="#asesores">Asesores</a></li>
@@ -808,6 +808,7 @@ burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger
 function mostrar(id){document.getElementById(id).classList.add('on');window.scrollTo(0,0)}
 function ruta(){
   const h=(location.hash||'#inicio').slice(1)||'inicio';
+  if(h==='inmuebles'){location.replace('/inmuebles/');return}
   document.querySelectorAll('.vista').forEach(v=>v.classList.remove('on'));
   const sec=h.startsWith('asesor-')?'asesores':h.startsWith('proyecto-')?'proyectos':h;
   document.querySelectorAll('.nav ul a').forEach(a=>a.classList.toggle('on',a.dataset.v===sec));
