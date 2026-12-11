@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Briad Group Inmobiliaria | Casas, lotes y proyectos en Tacna</title>
-<meta name="description" content="Inmobiliaria en Tacna: casas, departamentos, terrenos y locales en venta y alquiler, y lotes en proyectos propios como Costa Dorada Ciudad Smart. Asesoría personalizada. Un legado del Grupo Gómez.">
+<meta name="description" content="Inmobiliaria de Tacna: venta y alquiler de casas, departamentos, terrenos y locales, y lotes de proyectos propios como Costa Dorada Ciudad Smart. Asesoría personalizada. Un legado del Grupo Gómez.">
 <link rel="canonical" href="https://grupobriad.com/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#007660">
@@ -29,7 +29,7 @@
  "name": "Briad Group Inmobiliaria",
  "alternateName": "Briad Group",
  "slogan": "Un legado del Grupo Gómez",
- "description": "Inmobiliaria en Tacna: casas, departamentos, terrenos y locales en venta y alquiler, y proyectos propios de lotización como Costa Dorada Ciudad Smart.",
+ "description": "Inmobiliaria de Tacna: venta y alquiler de casas, departamentos, terrenos y locales, y proyectos propios de lotización como Costa Dorada Ciudad Smart.",
  "url": "https://grupobriad.com/",
  "logo": "https://grupobriad.com/apple-touch-icon.png",
  "image": "https://grupobriad.com/og-briad.jpg",
@@ -458,7 +458,7 @@ footer .redes svg{fill:#fff}
           <div class="ph">Foto · casa / departamento</div>
           <div class="in">
             <h3>Cartera de propiedades</h3>
-            <p>Casas, departamentos, terrenos y locales en venta y alquiler, de nuestra cartera y la de nuestras inmobiliarias en convenio.</p>
+            <p>Venta y alquiler de casas, departamentos, terrenos y locales, de nuestra cartera y la de nuestras inmobiliarias en convenio.</p>
             <a href="/inmuebles/" class="lnk">Explorar inmuebles →</a>
           </div>
         </div>
@@ -533,7 +533,7 @@ footer .redes svg{fill:#fff}
   <div class="phead"><div class="max">
     <div class="migas"><a href="#inicio">Inicio</a> / Inmuebles</div>
     <h1>Catálogo de inmuebles</h1>
-    <p>[Texto: casas, departamentos, terrenos y locales en venta y alquiler.]</p>
+    <p>Venta y alquiler de casas, departamentos, terrenos y locales.</p>
   </div></div>
   <section class="blk"><div class="max">
     <div class="filtros" id="filtros" role="group" aria-label="Filtrar inmuebles">
@@ -844,6 +844,21 @@ function ruta(){
 }
 window.addEventListener('hashchange',ruta);ruta();
 }
+</script>
+<script>
+/* Prepara el catálogo de inmuebles en segundo plano: al hacer clic en "Inmuebles" aparece al instante. */
+(function(){
+  var K='briad-inm-v1',API='https://script.google.com/macros/s/AKfycby-kaer9MPIZ614tr37cTqWxvn0U5waZVi4jhnaSa9XuxY5Kp9EOZ3nOqmo0vyGDPzQDQ/exec';
+  try{var c=JSON.parse(localStorage.getItem(K)||'null');if(c&&Date.now()-c.t<120000)return}catch(e){}
+  function ir(){
+    fetch(API+'?vista=publico&action=data').then(function(r){return r.json()}).then(function(j){
+      if(!j||!j.ok)return;
+      try{localStorage.setItem(K,JSON.stringify({t:Date.now(),j:j}))}catch(e){}
+      (j.propiedades||[]).slice(0,6).forEach(function(p){if(p.fotos&&p.fotos[0]){var i=new Image();i.src='https://drive.google.com/thumbnail?id='+encodeURIComponent(p.fotos[0])+'&sz=w800'}});
+    }).catch(function(){});
+  }
+  if('requestIdleCallback' in window)requestIdleCallback(ir,{timeout:2500});else setTimeout(ir,1200);
+})();
 </script>
 </body>
 </html>
