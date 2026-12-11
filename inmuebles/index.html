@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inmuebles en venta y alquiler en Tacna | Briad Group Inmobiliaria</title>
+<title>Venta y alquiler de inmuebles en Tacna | Briad Group Inmobiliaria</title>
 <meta name="claude:search" content="Catálogo de inmuebles para clientes de Briad Group Inmobiliaria: lotes, terrenos, casas, departamentos y locales en Tacna. Lee la cartera en vivo desde la hoja de la inmobiliaria; se filtra por venta o alquiler, tipo (incluye oficinas), zona y presupuesto; cada ficha muestra fotos y videos, y cada inmueble abre una ficha con galería de fotos, datos, referencias botón de WhatsApp y opción de enviar una propuesta de precio por WhatsApp. Estilo verde y dorado de la marca, como un portal inmobiliario.">
-<meta name="description" content="Lotes, casas, terrenos, departamentos y locales en venta en Tacna. Fotos, medidas, servicios y precio de cada inmueble. Escríbenos por WhatsApp y te asesoramos. Briad Group Inmobiliaria.">
+<meta name="description" content="Venta y alquiler de lotes, casas, terrenos, departamentos y locales en Tacna. Fotos, medidas, servicios y precio de cada inmueble. Escríbenos por WhatsApp y te asesoramos. Briad Group Inmobiliaria.">
 <link rel="canonical" href="https://grupobriad.com/inmuebles/">
 <meta name="theme-color" content="#007660">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_PE">
 <meta property="og:site_name" content="Briad Group Inmobiliaria">
-<meta property="og:title" content="Inmuebles en venta en Tacna | Briad Group">
+<meta property="og:title" content="Venta y alquiler de inmuebles en Tacna | Briad Group">
 <meta property="og:description" content="Lotes, casas y terrenos en Tacna con fotos, medidas y precio.">
 <meta property="og:url" content="https://grupobriad.com/inmuebles/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -79,7 +79,7 @@ header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid 
   <svg class="bg" viewBox="-10 -10 471 469" aria-hidden="true"><use href="#ico-b"/></svg>
   <div class="max">
     <div class="migas"><a href="https://grupobriad.com/">Inicio</a> · <span id="miga">Inmuebles</span></div>
-    <h1 id="h1">Inmuebles en venta en Tacna</h1>
+    <h1 id="h1">Venta de inmuebles en Tacna</h1>
     <div class="lema">Un legado del Grupo Gómez</div>
     <p class="frase">Nuestra cartera y nuestra red de convenios ponen más oportunidades a tu alcance: inmuebles verificados, en un solo lugar.</p>
   </div>
@@ -317,7 +317,7 @@ function desdeAPI(p){
   alq:{'Garantía':p['Garantía (meses)'],'Adelanto':p['Adelanto (meses)'],'Contrato mínimo':p['Contrato mínimo (meses)'],'Mantenimiento':p['Mantenimiento (alquiler)'],'Amoblado':p['Amoblado'],'Disponible desde':p['Disponible desde']},
   hab:num(c['Habitaciones']),ban:num(c['Baños']),
   tit:p['Título web']||(p['Categoría']||p['Segmento'])+(p['Área terreno (m²)']?' de '+num(p['Área terreno (m²)'])+' m²':'')+' en '+titulo(p['Zona / Distrito']||urb.split('/')[0]),
-  intro:p['Descripción web']||s.intro,tabla:tabla,car:car,ref:s.ref,imgs:null,tieneFotos:!!p.tieneFotos};
+  intro:p['Descripción web']||s.intro,tabla:tabla,car:car,ref:s.ref,imgs:Array.isArray(p.fotos)?p.fotos.map(id=>'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w1600'):null,tieneFotos:!!p.tieneFotos};
 }
 
 let INM=[],EN_VIVO=false;
@@ -375,6 +375,7 @@ function observar(){document.querySelectorAll('.foto[data-cod]').forEach(el=>{if
 
 function lista(){
  document.querySelectorAll('.seg button').forEach(b=>{const on=b.dataset.op===st.op;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ $('#h1').textContent=st.op==='Alquiler'?'Alquiler de inmuebles en Tacna':'Venta de inmuebles en Tacna';
  $('#chips').innerHTML=TIPOS.map(([l,v])=>{const n=INM.filter(i=>deOp(i,st.op)&&(!v||tipoDe(i)===v)).length;return '<button data-t="'+v+'" class="'+(st.tipo===v?'on':'')+'" aria-pressed="'+(st.tipo===v)+'"'+(n||!v?'':' disabled')+'>'+l+'<i>'+n+'</i></button>'}).join('');
  const zs=[...new Set(INM.filter(i=>deOp(i,st.op)).map(i=>i.zona).filter(Boolean))].sort();
  $('#zona').innerHTML='<option value="">Todas las zonas</option>'+zs.map(z=>'<option>'+esc(z)+'</option>').join('');
@@ -459,7 +460,7 @@ function ruta(){
  $('#catalogo').style.display=i?'none':'';
  $('#cab').style.display=i?'none':'';
  if(i){ficha(i);document.title=i.tit+' | Briad Group Inmobiliaria';window.scrollTo(0,0)}
- else{lista();document.title='Inmuebles en venta y alquiler en Tacna | Briad Group Inmobiliaria'}
+ else{lista();document.title='Venta y alquiler de inmuebles en Tacna | Briad Group Inmobiliaria'}
 }
 
 document.querySelector('.seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.op=b.dataset.op;st.tipo='';lista()};
@@ -473,14 +474,22 @@ $('#grid').onclick=e=>{if(e.target.id==='limpiar'){st={...st,tipo:'',zona:'',pre
 $('#burger').onclick=()=>{const n=$('#nav'),o=n.classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
 window.addEventListener('hashchange',ruta);
 
-/* ---------- carga: primero el puente (datos en vivo), si falla el respaldo ---------- */
-$('#grid').innerHTML='<div class="vacio"><h3>Cargando inmuebles…</h3><p>Un momento, estamos trayendo la cartera actualizada.</p></div>';
-const ctl=('AbortController' in window)?new AbortController():null;
-const corte=setTimeout(()=>ctl&&ctl.abort(),12000);
-fetch(API+'?vista=publico&action=data',ctl?{signal:ctl.signal}:{}).then(r=>r.json()).then(j=>{
- if(!j.ok||!Array.isArray(j.propiedades))throw new Error('sin datos');
- INM=j.propiedades.map(desdeAPI);EN_VIVO=true;
-}).catch(()=>{INM=RESPALDO}).then(()=>{clearTimeout(corte);ruta()});
+/* ---------- carga instantánea ----------
+   1) Se muestra al momento lo último guardado en este navegador (o el respaldo si es la primera visita).
+   2) Por detrás se piden los datos actuales de la hoja; si algo cambió, se actualiza la vista sola. */
+const CLAVE='briad-inm-v1';
+const firma=l=>JSON.stringify(l.map(i=>[i.cod,i.op,i.precio,i.renta,i.tit,i.oferta,i.zona,i.intro,i.area]));
+let guardado=null;
+try{const c=JSON.parse(localStorage.getItem(CLAVE)||'null');if(c&&c.j&&c.j.ok&&Array.isArray(c.j.propiedades))guardado=c.j}catch(e){}
+if(guardado){INM=guardado.propiedades.map(desdeAPI);EN_VIVO=true}else{INM=RESPALDO}
+ruta();
+fetch(API+'?vista=publico&action=data').then(r=>r.json()).then(j=>{
+ if(!j.ok||!Array.isArray(j.propiedades))return;
+ try{localStorage.setItem(CLAVE,JSON.stringify({t:Date.now(),j:j}))}catch(e){}
+ const nuevo=j.propiedades.map(desdeAPI),cambio=firma(nuevo)!==firma(INM);
+ INM=nuevo;EN_VIVO=true;
+ if(cambio)ruta();
+}).catch(()=>{});
 }
 </script>
 </body>
