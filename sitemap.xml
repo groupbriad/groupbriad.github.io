@@ -14,7 +14,19 @@
   </url>
   <url>
     <loc>https://grupobriad.com/proyectos/costa-dorada/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://grupobriad.com/proyectos/los-forestales/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://grupobriad.com/proyectos/san-pedro/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

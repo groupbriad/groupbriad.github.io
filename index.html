@@ -172,6 +172,8 @@ section.alt{background:var(--fondo)}
 .card{position:relative;display:block;background:#fff;border:1px solid var(--linea);border-radius:12px;overflow:hidden;transition:.2s}
 .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.08)}
 .card .ph{height:200px}
+.card .foto{width:100%;height:200px;object-fit:cover;display:block;background:#e7e1d4}
+.linea .foto{width:100%;height:230px;object-fit:cover;display:block}
 .card .in{padding:22px}
 .card .tipo{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dorado-txt)}
 .card h4{font-size:19px;font-weight:700;margin:6px 0 4px;color:var(--verde)}
@@ -447,10 +449,10 @@ footer .redes svg{fill:#fff}
       </div>
       <div class="lineas">
         <div class="linea">
-          <div class="ph">Foto · proyecto de lotización</div>
+          <img class="foto" src="/proyectos/costa-dorada/img/piscina-aerea.jpg" alt="Vista aérea del club de playa de Costa Dorada" loading="lazy">
           <div class="in">
             <h3>Proyectos propios</h3>
-            <p>Lotizaciones planificadas con el respaldo del Grupo Gómez: Costa Dorada Ciudad Smart, Residencial Villa Los Forestales y Residencial San Pedro.</p>
+            <p>Lotizaciones planificadas con el respaldo del Grupo Gómez: Costa Dorada Ciudad Smart, Villa Residencial Los Forestales y Villa Residencial San Pedro.</p>
             <a href="#proyectos" class="lnk">Descubrir proyectos →</a>
           </div>
         </div>
@@ -705,13 +707,15 @@ const WHATSAPP = "51947976580";   // número de la oficina, sin + ni espacios
 const CATALOGO_URL = "";          // opcional: link a un catálogo externo (Excel/Drive). Si se llena, aparece un botón en Inmuebles.
 
 const PROYECTOS = [
-  {id:"costa-dorada", nombre:"Costa Dorada Ciudad Smart", tipo:"Lotización", ubi:"La Yarada Los Palos, Tacna", precio:"Desde $[00,000]", estado:"En venta",
-   resumen:"Lotización cerca de la playa en La Yarada Los Palos. [Completar: medidas de lotes, etapas, servicios y forma de pago.]",
-   url:"https://grupobriad.com/proyectos/costa-dorada"},
-  {id:"los-forestales", nombre:"Residencial Villa Los Forestales", tipo:"Habilitación urbana", ubi:"[Ubicación]", precio:"Desde $[00,000]", estado:"[Estado]",
-   resumen:"[Descripción del proyecto.]", url:""},
-  {id:"san-pedro", nombre:"Residencial San Pedro", tipo:"Habilitación urbana", ubi:"[Ubicación]", precio:"Desde $[00,000]", estado:"[Estado]",
-   resumen:"[Descripción del proyecto.]", url:""}
+  {id:"costa-dorada", nombre:"Costa Dorada Ciudad Smart", tipo:"Condominio de playa", ubi:"La Yarada Los Palos, Tacna", precio:"Desde S/ 60,400", estado:"En venta",
+   resumen:"Condominio resort a minutos de la playa Los Palos, con club de playa y lotes desde 160 m².",
+   url:"/proyectos/costa-dorada/", foto:"/proyectos/costa-dorada/img/og.jpg"},
+  {id:"los-forestales", nombre:"Villa Residencial Los Forestales", tipo:"Lotes residenciales", ubi:"Frente a la Urb. La Planicie, Tacna", precio:"Desde S/ 45,000", estado:"Últimos lotes",
+   resumen:"Lotes de 120 a 140 m² a 5 minutos del centro, con luz definitiva instalada.",
+   url:"/proyectos/los-forestales/", foto:"/proyectos/los-forestales/media/hero.jpg"},
+  {id:"san-pedro", nombre:"Villa Residencial San Pedro", tipo:"Lotes residenciales", ubi:"Urb. Las Praderas, Tacna", precio:"S/ 85,000", estado:"En venta",
+   resumen:"Lotes de 120 a 150 m² con agua y desagüe definitivos instalados.",
+   url:"/proyectos/san-pedro/", foto:"/proyectos/san-pedro/media/hero.jpg"}
 ];
 
 const INMUEBLES = [
@@ -742,7 +746,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wa=(num,txt)=>'https://wa.me/'+num+(txt?'?text='+encodeURIComponent(txt):'');
 
-const cardProy=p=>`<a class="card" href="#proyecto-${esc(p.id)}"><div class="ph">Foto · ${esc(p.nombre)}</div><div class="in"><div class="tipo">${esc(p.tipo)}</div><h4>${esc(p.nombre)}</h4><div class="ubi">${esc(p.ubi)}</div><div class="meta"><b>${esc(p.precio)}</b><span class="lnk">Ver ficha →</span></div></div></a>`;
+const cardProy=p=>`<a class="card" href="${esc(p.url)}"><img class="foto" src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy"><div class="in"><div class="tipo">${esc(p.tipo)}</div><h4>${esc(p.nombre)}</h4><div class="ubi">${esc(p.ubi)}</div><div class="meta"><b>${esc(p.precio)}</b><span class="lnk">Ver proyecto →</span></div></div></a>`;
 const cardInm=(m,i)=>`<a class="card" href="${esc(wa(WHATSAPP,'Hola, vengo de la web de Briad Group y me interesa este inmueble: '+m.tipo+' en '+m.op+' · '+m.titulo))}"><span class="badge${m.op==='Alquiler'?' alq':''}">${esc(m.op)}</span><div class="ph">Foto inmueble ${i+1}</div><div class="in"><div class="tipo">${esc(m.tipo)}</div><h4>${esc(m.titulo)}</h4><div class="ubi">${esc(m.zona)}</div><div class="meta"><b>${esc(m.precio)}</b><span>${esc(m.area)}</span></div></div></a>`;
 const cardSoc=s=>`<div class="soc"><div class="ph">Logo</div><div class="tipo">${esc(s.tipo)}</div><h4>${esc(s.nombre)}</h4><p>${esc(s.desc)}</p></div>`;
 const cardAse=a=>`<a class="ase" href="#asesor-${esc(a.id)}"><div class="ph">Foto</div><div class="in"><h4>${esc(a.nombre)}</h4><div class="rango">${esc(a.rango)}</div><div class="cap">[0] captaciones · Ver perfil →</div></div></a>`;
@@ -750,7 +754,7 @@ const cardAse=a=>`<a class="ase" href="#asesor-${esc(a.id)}"><div class="ph">Fot
 $('#proy-all').innerHTML=PROYECTOS.map(cardProy).join('');
 $('#soc-all').innerHTML=SOCIOS.map(cardSoc).join('');
 $('#ase-all').innerHTML=ASESORES.map(cardAse).join('');
-$('#f-proy').innerHTML=PROYECTOS.map(p=>`<li><a href="#proyecto-${esc(p.id)}">${esc(p.nombre)}</a></li>`).join('');
+$('#f-proy').innerHTML=PROYECTOS.map(p=>`<li><a href="${esc(p.url)}">${esc(p.nombre)}</a></li>`).join('');
 if(CATALOGO_URL)$('#cat-ext').innerHTML=`<a class="btn btn-l" href="${esc(CATALOGO_URL)}">Abrir catálogo completo</a>`;
 
 /* enlaces de WhatsApp con mensaje */
@@ -816,6 +820,7 @@ function ruta(){
 
   if(h.startsWith('proyecto-')){
     const p=PROYECTOS.find(x=>'proyecto-'+x.id===h);
+    if(p&&p.url){location.replace(p.url);return}
     if(p){
       $('#fp-nombre').textContent=p.nombre;$('#fp-miga').textContent=p.nombre;
       $('#fp-ubi').textContent=p.ubi;$('#fp-ubi2').textContent=p.ubi;
